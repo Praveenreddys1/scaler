@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEnv | Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hologram-grid"></div>
+    <div class="dashboard-container">
+        
+        <!-- Header -->
+        <header class="dashboard-header glass-panel admin-header">
+            <div class="logo">
+                <span class="icon">⬢</span>
+                <h1>OpenEnv <span class="accent">Admin</span></h1>
+            </div>
+            <div class="controls">
+                <a href="/" class="btn back-btn">&larr; Back to Dashboard</a>
+            </div>
+        </header>
+
+        <div class="main-grid admin-grid">
+            <!-- Settings Panel -->
+            <section class="panel glass-panel settings-panel">
+                <h2><span class="pulse-dot warning"></span> System Configuration</h2>
+                <div class="panel-content config-content">
+                    
+                    <div class="config-group">
+                        <h3>Agent Core</h3>
+                        <p class="config-desc">Toggle the defense capabilities of the agent.</p>
+                        <div class="toggle-row">
+                            <span>Agent Active Status</span>
+                            <label class="switch">
+                              <input type="checkbox" id="agent-active-toggle">
+                              <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <div class="alert-box badge neutral" id="agent-status-msg">
+                            Agent acts normally based on its rule logic.
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="config-group">
+                        <h3>Environment Control</h3>
+                        <p class="config-desc">Force the system to strictly generate a specific attack scenario instead of randomized events.</p>
+                        <div class="select-row">
+                            <label for="force-scenario">Forced Scenario:</label>
+                            <select id="force-scenario">
+                                <option value="random">Random (Default)</option>
+                                <option value="normal">Normal Traffic</option>
+                                <option value="sqli">SQL Injection</option>
+                                <option value="xss">Cross-Site Scripting</option>
+                                <option value="rce">Remote Code Execution</option>
+                                <option value="brute_force">Brute Force</option>
+                                <option value="ddos">DDoS</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Logs Panel -->
+            <section class="panel glass-panel logs-panel">
+                <div class="logs-header">
+                    <h2><span class="pulse-dot blue"></span> Simulation Database History</h2>
+                    <button class="btn primary-btn refresh-btn" id="refresh-logs">Refresh Logs</button>
+                </div>
+                <div class="table-container">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Type</th>
+                                <th>Agent Action</th>
+                                <th>Expected</th>
+                                <th>Points</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            <!-- Injected by JS -->
+                            <tr><td colspan="7" class="loading-state">Loading records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='admin.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenEnv | Cybersecurity Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Load Inter font for clean modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="hologram-grid"></div>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header glass-panel">
+            <div class="logo">
+                <span class="icon">⬢</span>
+                <h1>OpenEnv <span class="accent">Simulation</span></h1>
+            </div>
+            <div class="controls">
+                <a href="/admin" class="btn primary-btn" style="background: rgba(255,170,0,0.1); border-color: var(--warning); color: var(--warning); box-shadow: none;">&#9881; Admin</a>
+                <div class="control-group">
+                    <label for="difficulty-select">Difficulty</label>
+                    <select id="difficulty-select">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <button id="simulate-btn" class="btn primary-btn">
+                    <span>Simulate Attack</span>
+                </button>
+                <div class="toggle-container">
+                    <label class="switch">
+                      <input type="checkbox" id="auto-run-toggle">
+                      <span class="slider round"></span>
+                    </label>
+                    <span class="toggle-label">Auto-Run</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Left Column: Attack Vector -->
+            <section class="panel glass-panel attack-panel">
+                <h2><span class="pulse-dot red"></span> Attack Vector (Observation)</h2>
+                <div class="panel-content">
+                    <div id="observation-type" class="badge neutral">Waiting...</div>
+                    <pre><code id="observation-data" class="json-display">Initialize simulation to see incoming attacks.</code></pre>
+                </div>
+            </section>
+
+            <!-- Middle Column: Agent Response -->
+            <section class="panel glass-panel agent-panel">
+                <h2><span class="pulse-dot blue"></span> Agent Response</h2>
+                <div class="panel-content agent-center">
+                    <div class="agent-avatar" id="agent-avatar">
+                        <div class="eye"></div>
+                    </div>
+                    <div class="action-display" id="action-display">
+                        <div class="label">Action Taken</div>
+                        <div class="value" id="agent-action">NONE</div>
+                    </div>
+                </div>
+                <!-- Status bar -->
+                <div class="outcome-status" id="outcome-status">
+                    <h3>Result</h3>
+                    <p id="outcome-msg" class="feedback-msg">Awaiting action...</p>
+                    <div class="reward-box">
+                        <span class="reward-label">Reward</span>
+                        <span id="reward-amount" class="reward-amount">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Stats & Logs -->
+            <section class="panel glass-panel stats-panel">
+                <h2>Simulation Logs</h2>
+                <div class="stats-summary">
+                    <div class="stat-box">
+                        <div class="stat-value" id="score-total">0</div>
+                        <div class="stat-label">Total Score</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="success-rate">0%</div>
+                        <div class="stat-label">Success Rate</div>
+                    </div>
+                </div>
+                <div class="log-container" id="log-container">
+                    <!-- Logs injected here via JS -->
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
